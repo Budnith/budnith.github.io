@@ -258,7 +258,9 @@ form.addEventListener('submit', async e => {
   });
   if (!ok) { status.textContent = 'Preencha nome, e-mail válido e autorize o contato.'; return; }
   const v = id => $(id).value.trim();
-  const primeiro = v('nome').split(' ')[0];
+  const esc = t => t.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const primeiro = esc(v('nome').split(' ')[0]);
+  const botao = (url, txt) => `<a class="btn wa-btn" href="${url}" target="_blank" rel="noopener">${txt}</a>`;
 
   if (FORM_MODE === 'whatsapp') {
     const linhas = ['Olá, Thiago! Vim pelo seu site e quero agendar uma conversa.', '', `Nome: ${v('nome')}`, `E-mail: ${v('email')}`];
@@ -266,9 +268,8 @@ form.addEventListener('submit', async e => {
     linhas.push(`Perfil: ${v('perfil')}`);
     if (v('msg')) linhas.push(`Mensagem: ${v('msg')}`);
     const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join('\n'))}`;
-    const w = window.open(url, '_blank', 'noopener');
-    if (!w) location.href = url;
-    status.innerHTML = `Obrigado, ${primeiro}. O WhatsApp abriu com a sua mensagem pronta, é só enviar. Se não abriu, <a href="${url}">toque aqui</a>.`;
+    window.open(url, '_blank');   // com 'noopener' o retorno é sempre null; aqui não redirecionamos a página
+    status.innerHTML = `<span>Obrigado, ${primeiro}. Sua mensagem está pronta no WhatsApp, é só enviar. Se a janela não abriu:</span>${botao(url, 'Clique aqui para falar comigo agora pelo WhatsApp')}`;
     return;
   }
 
@@ -281,10 +282,10 @@ form.addEventListener('submit', async e => {
       body: new URLSearchParams(new FormData(form)).toString()
     });
     if (!r.ok) throw new Error(r.status);
-    status.textContent = `Obrigado, ${primeiro}. Retorno em até um dia útil.`;
+    status.textContent = `Obrigado, ${v('nome').split(' ')[0]}. Retorno em até um dia útil.`;
     form.reset();
   } catch {
-    status.innerHTML = `Não foi possível enviar agora. Fale comigo pelo <a href="https://wa.me/${WHATS}">WhatsApp (11) 99645-4408</a>.`;
+    status.innerHTML = `<span>Não foi possível enviar agora.</span>${botao(`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Thiago! Vim pelo seu site e quero agendar uma conversa.')}`, 'Clique aqui para falar comigo agora pelo WhatsApp')}`;
   } finally { btn.disabled = false; }
 });
 }
