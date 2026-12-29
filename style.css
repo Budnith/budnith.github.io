@@ -496,3 +496,4 @@ details.robust.more[open] ul{margin-top:16px}
 }
 #quiz-cta[hidden]{display:none}
 @media(max-width:900px){.ph-notes .nt:nth-child(n+4){display:none}.phone{aspect-ratio:9/17}}
+.form-hint{font-size:13px;opacity:.75;margin:10px 0 0}

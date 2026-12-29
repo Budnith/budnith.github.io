@@ -239,9 +239,14 @@ menu.addEventListener('click', e => {
 });
 
 /* ===== Formulário =====
-   Envio pelo Netlify Forms: cada contato chega no e-mail configurado no painel do Netlify
-   (Site configuration > Notifications > Form submission notifications). */
+   FORM_MODE = 'whatsapp': o site está no GitHub Pages, que não recebe formulários.
+     O envio abre o WhatsApp do Thiago com os dados já escritos na mensagem.
+   FORM_MODE = 'netlify': use se o site for para o Netlify. O envio vai para o Netlify Forms
+     e chega no e-mail configurado no painel (Site configuration > Notifications). */
+const FORM_MODE = 'whatsapp';
+const WHATS = '5511996454408';
 const form = $('form'), status = $('status');
+if (FORM_MODE !== 'whatsapp') $('form-hint')?.remove();
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const obrig = ['nome','email','lgpd'].map($);
@@ -252,6 +257,21 @@ form.addEventListener('submit', async e => {
     if (!valido) ok = false;
   });
   if (!ok) { status.textContent = 'Preencha nome, e-mail válido e autorize o contato.'; return; }
+  const v = id => $(id).value.trim();
+  const primeiro = v('nome').split(' ')[0];
+
+  if (FORM_MODE === 'whatsapp') {
+    const linhas = ['Olá, Thiago! Vim pelo seu site e quero agendar uma conversa.', '', `Nome: ${v('nome')}`, `E-mail: ${v('email')}`];
+    if (v('tel')) linhas.push(`Telefone: ${v('tel')}`);
+    linhas.push(`Perfil: ${v('perfil')}`);
+    if (v('msg')) linhas.push(`Mensagem: ${v('msg')}`);
+    const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join('\n'))}`;
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;
+    status.innerHTML = `Obrigado, ${primeiro}. O WhatsApp abriu com a sua mensagem pronta, é só enviar. Se não abriu, <a href="${url}">toque aqui</a>.`;
+    return;
+  }
+
   const btn = form.querySelector('button');
   btn.disabled = true; status.textContent = 'Enviando...';
   try {
@@ -261,10 +281,10 @@ form.addEventListener('submit', async e => {
       body: new URLSearchParams(new FormData(form)).toString()
     });
     if (!r.ok) throw new Error(r.status);
-    status.textContent = `Obrigado, ${$('nome').value.trim().split(' ')[0]}. Retorno em até um dia útil.`;
+    status.textContent = `Obrigado, ${primeiro}. Retorno em até um dia útil.`;
     form.reset();
   } catch {
-    status.innerHTML = 'Não foi possível enviar agora. Fale comigo pelo <a href="https://wa.me/5511996454408">WhatsApp (11) 99645-4408</a>.';
+    status.innerHTML = `Não foi possível enviar agora. Fale comigo pelo <a href="https://wa.me/${WHATS}">WhatsApp (11) 99645-4408</a>.`;
   } finally { btn.disabled = false; }
 });
 }
