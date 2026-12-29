@@ -713,3 +713,81 @@ img.scene{object-fit:cover;object-position:50% 30%}
 
 /* Botão do formulário: não quebrar em duas linhas no celular estreito */
 @media(max-width:420px){form .btn[type=submit]{width:100%;justify-content:center;text-align:center;font-size:15px;padding-left:14px;padding-right:14px}}
+
+/* Corretora: os candles ficam no topo da foto */
+/* Escurecimento de baixo acompanha a foto estendida (sem emenda ao lado do texto) */
+@media(min-width:901px){.plan-band .stage::after{left:-60%;background:linear-gradient(180deg,#0000 40%,#090e14cc 80%,#090e14 100%)}}
+.kicker{text-wrap:balance}
+
+/* =====================================================================
+   PADRÃO "SEU PLANO" PARA TODO O SITE: cantos mais retos, fundo sombreado,
+   listra dourada à esquerda e realce dourado no hover / item ativo / toque.
+   ===================================================================== */
+:root{--acc-g:light-dark(#8a6528,#c9a15c);--r-ui:10px;--r-card:14px;--sh-ui:0 1px 2px #0000001a,0 8px 18px -10px #00000059}
+.deep,.foot,footer,.plan-band,.intl{--acc-g:var(--ouro)}
+
+/* Botões */
+.btn{border-radius:var(--r-ui);box-shadow:var(--sh-ui);transition:background .25s,color .25s,box-shadow .25s,transform .2s}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px currentColor,var(--sh-ui)}
+.btn:focus-visible,.opt:focus-visible,.faq summary:focus-visible,details.more>summary:focus-visible,.tr-btn:focus-visible{outline:2px solid var(--acc-g);outline-offset:3px}
+@media(hover:hover){
+  .btn:not(.wa-btn):hover{background:var(--ouro);color:#090e14;transform:translateY(-1px)}
+  .btn.ghost:not(.wa-btn):hover{background:var(--ouro);color:#090e14;box-shadow:inset 0 0 0 1.5px var(--ouro),var(--sh-ui)}
+}
+.btn:not(.wa-btn):active{background:var(--ouro);color:#090e14;box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.intl-teaser .icta .btn{box-shadow:inset 0 0 0 1.5px var(--ouro),var(--sh-ui)}
+
+/* "Ver mais" e botões da trilha */
+details.more>summary{border-radius:var(--r-ui);transition:color .25s,box-shadow .25s}
+@media(hover:hover){details.more:not(.robust)>summary:hover{color:var(--acc-g);box-shadow:inset 0 0 0 1.5px var(--acc-g)}}
+.tr-btn{border-radius:var(--r-ui);transition:background .25s,border-color .25s,color .25s}
+@media(hover:hover){.tr-btn:not(:disabled):hover{border-color:var(--acc-g);color:var(--acc-g)}.tr-btn.next:hover{background:var(--ouro);border-color:var(--ouro);color:#090e14}}
+.tr-btn.next:active{background:var(--ouro);border-color:var(--ouro);color:#090e14}
+.tr-panel,.ro-panel{border-radius:var(--r-card)}
+.ro-btn{border-radius:var(--r-ui);box-shadow:var(--sh-ui)}
+@media(hover:hover){.ro-btn:hover{border-color:#c9a15c80}}
+
+/* Cards e opções clicáveis: listra dourada à esquerda */
+.card,.perfil,.opt,.faq details{border-radius:var(--r-card);box-shadow:var(--sh-ui);transition:background .25s,border-color .25s,color .25s,box-shadow .25s}
+.opt{border-radius:var(--r-ui)}
+.perfil.on,.opt[aria-pressed=true],.faq details[open]{box-shadow:inset 3px 0 0 var(--acc-g),var(--sh-ui)}
+.perfil.on{--acc-g:var(--ouro)}
+@media(hover:hover){
+  .perfil:hover{box-shadow:inset 3px 0 0 var(--ouro),var(--sh-ui)}
+  .opt:hover,.faq details:hover{border-color:var(--line);box-shadow:inset 3px 0 0 var(--acc-g),var(--sh-ui)}
+  .opt:hover{color:var(--acc-g)}
+  .opt[aria-pressed=true]:hover{color:#edf2f4}
+  .faq summary:hover{color:var(--acc-g)}
+}
+.opt:active{box-shadow:inset 3px 0 0 var(--acc-g),var(--sh-ui)}
+.faq summary::after{color:var(--acc-g)}
+.faq details[open] summary{color:var(--acc-g)}
+.opt[aria-pressed=true]{color:#edf2f4}
+
+/* Formulário */
+input,select,textarea{border-radius:var(--r-ui)}
+input:focus,select:focus,textarea:focus{outline-color:var(--ouro)}
+
+/* Balão do WhatsApp não cobre o painel "Seu plano" */
+.float.hush .float-msg,.float.hush .float-x{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}
+
+/* =====================================================================
+   TESTE: foto do topo sem moldura, dissolvendo no fundo (como o painel "Seu plano")
+   ===================================================================== */
+.hero-photo{border-radius:0;box-shadow:none;overflow:visible}
+.hero-photo picture{display:block;height:100%}
+@media(min-width:901px){
+  .hero-photo img{-webkit-mask-image:linear-gradient(90deg,#0000 0,#0008 18%,#000 45%,#000 88%,#0000 100%),linear-gradient(180deg,#0000 0,#000 14%,#000 62%,#0000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000 0,#0008 18%,#000 45%,#000 88%,#0000 100%),linear-gradient(180deg,#0000 0,#000 14%,#000 62%,#0000 100%);mask-composite:intersect}
+  .hero-photo figcaption{background:none;padding-left:18%}
+}
+@media(max-width:900px){
+  .hero{padding-top:0;row-gap:0}
+  .hero-photo{order:-1;max-width:none;width:auto;justify-self:stretch;margin-inline:calc(-1 * max(5vw,16px));aspect-ratio:auto;height:min(118vw,54svh)}
+  .hero-photo img{object-position:50% 18%;-webkit-mask-image:linear-gradient(180deg,#000 55%,#0000 100%);mask-image:linear-gradient(180deg,#000 55%,#0000 100%)}
+  .hero-photo figcaption{display:none}
+  .hero-txt{position:relative;z-index:1;margin-top:-48px}
+}
+
+/* Corretora: foto aberta (notebook + monitor), com fundo escuro embaixo para o texto */
+.plan-band img.scene[src*=corretora]{object-position:50% 0;background:#090e14}
+@media(min-width:901px){.plan-band img.scene[src*=corretora]{object-position:100% 0}}

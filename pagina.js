@@ -114,10 +114,17 @@ try { if (sessionStorage.getItem('floatMin')) $('float').classList.add('min'); }
 /* ===== Celular: o balão do WhatsApp se recolhe sozinho depois de alguns segundos, fica só a foto ===== */
 {
   const fl = document.getElementById('float');
-  if (fl && matchMedia('(max-width: 700px)').matches) {
-    const arm = () => setTimeout(() => fl.classList.add('tucked'), 6000);
+  if (fl) {
+    const arm = () => setTimeout(() => fl.classList.add('tucked'), matchMedia('(max-width: 700px)').matches ? 6000 : 10000);
     if (!fl.classList.contains('early')) arm();
     else new MutationObserver((m, o) => { if (!fl.classList.contains('early')) { o.disconnect(); arm(); } }).observe(fl, { attributes: true, attributeFilter: ['class'] });
   }
+}
+
+/* ===== Links externos sempre em nova aba (também os criados depois por script) ===== */
+{
+  const ext = a => { if (/^https?:/i.test(a.getAttribute("href") || "") && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; } };
+  document.querySelectorAll("a[href]").forEach(ext);
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]"); if (a) ext(a); }, true);
 }
 }

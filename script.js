@@ -218,8 +218,11 @@ $('opts').addEventListener('click', e => {
   const sc = $('scenes'), tabs = $('ptabs'), bars = $('bars');
   // Fotos reais (img/plano-*.jpg, tratadas no tom do site). Frentes sem foto usam a ilustração.
   const fotos = { 'Banco':'banco', 'Corretora':'corretora', 'Seguros':'seguros', 'Empresa':'empresa', 'Imóveis':'imoveis', 'Exterior':'exterior', 'Previdência':'previdencia', 'Família':'familia' };
+  // Corretora tem uma versão larga (foto inteira) para o computador
+  const mqL = matchMedia('(min-width: 901px)'); let larga = mqL.matches;
+  mqL.addEventListener && mqL.addEventListener('change', e => { larga = e.matches; const im = sc.querySelector('[data-f=corretora]'); if (im) im.src = `img/plano-corretora${larga?'-larga':''}.jpg?v=3`; });
   sc.innerHTML = areas.map(([t,,svg],i) => fotos[t]
-    ? `<img class="scene${i?'':' on'}" src="img/plano-${fotos[t]}.jpg" width="900" height="1125" alt="" ${i?'loading="lazy" ':''}decoding="async">`
+    ? `<img class="scene${i?'':' on'}" src="img/plano-${fotos[t]}${fotos[t]==='corretora'&&larga?'-larga':''}.jpg?v=3" data-f="${fotos[t]}" width="900" height="1125" alt="" ${i?'loading="lazy" ':''}decoding="async">`
     : `<svg class="scene${i?'':' on'}" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice">${svg}</svg>`).join('');
   tabs.innerHTML = areas.map(([t],i) => `<button type="button" role="tab" class="ptab" aria-selected="${!i}" data-i="${i}"><small>0${i+1}</small>${t}</button>`).join('');
   bars.innerHTML = areas.map((_,i) => `<i class="${i?'':'on'}"></i>`).join('');
@@ -366,13 +369,23 @@ form.addEventListener('submit', async e => {
   }
 }
 
-/* ===== Celular: o balão do WhatsApp se recolhe sozinho depois de alguns segundos, fica só a foto ===== */
+/* ===== Balão do WhatsApp: recolhe sozinho (6 s no celular, 10 s no computador) e some enquanto o painel "Seu plano" está na tela ===== */
 {
   const fl = document.getElementById('float');
-  if (fl && matchMedia('(max-width: 700px)').matches) {
-    const arm = () => setTimeout(() => fl.classList.add('tucked'), 6000);
+  if (fl) {
+    const ms = matchMedia('(max-width: 700px)').matches ? 6000 : 10000;
+    const arm = () => setTimeout(() => fl.classList.add('tucked'), ms);
     if (!fl.classList.contains('early')) arm();
     else new MutationObserver((m, o) => { if (!fl.classList.contains('early')) { o.disconnect(); arm(); } }).observe(fl, { attributes: true, attributeFilter: ['class'] });
+    const pq = document.getElementById('para-quem');
+    if (pq && 'IntersectionObserver' in window) new IntersectionObserver(es => fl.classList.toggle('hush', es[0].isIntersecting), { rootMargin: '0px 0px -35% 0px' }).observe(pq);
   }
+}
+
+/* ===== Links externos sempre em nova aba (também os criados depois por script) ===== */
+{
+  const ext = a => { if (/^https?:/i.test(a.getAttribute("href") || "") && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; } };
+  document.querySelectorAll("a[href]").forEach(ext);
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("a[href]"); if (a) ext(a); }, true);
 }
 }
