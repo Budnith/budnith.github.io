@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <!-- Rubrica de Thiago Budni (vetor), reutilizada via <use href="#rubrica"> -->
@@ -141,7 +141,24 @@
   <p class="kicker dark">Metodologia proprietária Evyan Investimentos</p>
   <h2>Como trabalhamos: o método Legado</h2>
   <p class="sub tight">No meu atendimento uso o Legado, método e tecnologia desenvolvidos dentro da Evyan. São cinco etapas, uma decisão por vez, do diagnóstico ao acompanhamento contínuo. Nenhuma sugestão de investimento vem antes de entendermos a vida que o seu patrimônio precisa sustentar.</p>
-  <ol class="steps rail" id="etapas"></ol>
+  <div class="trail" id="trail">
+    <div class="tr-track">
+      <span class="tr-line"><span class="tr-fill" id="tr-fill"></span></span>
+      <ol class="tr-stops" id="tr-stops" role="tablist" aria-label="Etapas do método Legado"></ol>
+    </div>
+    <div class="tr-panel" id="tr-panel" role="tabpanel" aria-live="polite">
+      <div class="tr-art"><svg id="tr-art" viewBox="0 0 120 120" aria-hidden="true"></svg></div>
+      <div class="tr-body" id="tr-body">
+        <p class="tr-n" id="tr-n">Etapa 1 de 5</p>
+        <h3 id="tr-t">Diagnóstico</h3>
+        <p id="tr-d"></p>
+      </div>
+      <div class="tr-nav">
+        <button type="button" class="tr-btn" id="tr-prev" aria-label="Etapa anterior">←</button>
+        <button type="button" class="tr-btn next" id="tr-next">Próxima etapa →</button>
+      </div>
+    </div>
+  </div>
   <figure class="pull">
     <blockquote>“O maior valor que um bom assessor oferece não é a escolha dos ativos. É a tradução do mercado financeiro para a vida real do cliente.”</blockquote>
     <figcaption>Do livro <a href="#livro">O Ativo Mais Caro do Mundo</a>, onde conto como cada etapa deste método nasceu da prática.</figcaption>
@@ -201,7 +218,7 @@
       <h2>Sobre mim</h2>
       <p>Antes de ser assessor de investimentos, fui empresário. Por mais de uma década, estive à frente de empresas de transporte rodoviário de cargas e atuei como diretor do SETCESP, o sindicato das transportadoras de São Paulo. Foi nesse ambiente de alta pressão que aprendi, na prática, o peso de cada decisão financeira e a importância de não deixar a emoção guiar o patrimônio.</p>
       <p>Essa vivência me levou a uma nova vocação. Há mais de 5 anos atuo no mercado financeiro e hoje sou sócio da Evyan Investimentos. Meu trabalho é ajudar pessoas, famílias, profissionais liberais e empresários a construir e preservar patrimônio com consciência e tranquilidade, unindo o rigor técnico do mercado a algo que levo comigo desde a época de empresário: por trás de cada número existe uma pessoa, com objetivos, sonhos e uma história para proteger.</p>
-      <figure class="sign"><svg viewBox="0 0 1473 936" role="img" aria-label="Assinatura de Thiago Budni"><use href="#rubrica"/></svg><figcaption>Thiago Budni</figcaption></figure>
+      <figure class="sign"><svg viewBox="0 0 1473 936" role="img" aria-label="Assinatura de Thiago Budni"><use href="#rubrica"/></svg></figure>
       <details class="more facts-more">
         <summary>Ver formação e trajetória</summary>
       <dl class="facts">
@@ -345,6 +362,6 @@
   <button class="float-x" id="float-x" aria-label="Fechar mensagem">×</button>
 </div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

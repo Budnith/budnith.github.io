@@ -89,7 +89,6 @@ const faq = [
 
 /* ===== Renderização ===== */
 const $ = id => document.getElementById(id);
-$('etapas').innerHTML = etapas.map(([t,d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('');
 $('comum').innerHTML = comum.map(t => `<li>${t}</li>`).join('');
 $('comlegado').innerHTML = comLegado.map(t => `<li>${t}</li>`).join('');
 $('projetos').innerHTML = projetos.map(([t,d]) => `<article class="card"><h3>${t}</h3><p>${d}</p></article>`).join('');
@@ -104,7 +103,7 @@ $('opts').innerHTML = quiz.map(([o],i) => `<button type="button" class="opt" dat
 $('ano').textContent = new Date().getFullYear();
 
 /* ===== Celular: "ver mais" recolhido e dica de deslizar nos carrosséis ===== */
-if (matchMedia('(min-width: 901px)').matches) document.querySelectorAll('details.more').forEach(d => d.open = true);
+if (matchMedia('(min-width: 901px)').matches) document.querySelectorAll('details.more:not(.facts-more)').forEach(d => d.open = true);
 document.querySelectorAll('.rail').forEach(el => el.insertAdjacentHTML('afterend', '<p class="swipe" aria-hidden="true">Deslize para o lado →</p>'));
 
 /* ===== Celular de acompanhamento: data de hoje e notificações chegando uma a uma =====
@@ -137,6 +136,70 @@ document.querySelectorAll('.rail').forEach(el => el.insertAdjacentHTML('afterend
   }
 }
 
+/* ===== Método Legado: trilha interativa, uma etapa por vez ===== */
+{
+  const L = 'class="ln" pathLength="1"';
+  const arts = [
+    // Diagnóstico: lupa sobre documento
+    `<rect ${L} x="22" y="16" width="56" height="74" rx="6"/><path ${L} d="M32 34h36M32 46h28M32 58h20"/><circle ${L} cx="70" cy="70" r="20"/><path ${L} d="M84 84l18 18"/>`,
+    // Projeção: gráfico com linha subindo
+    `<path ${L} d="M18 100H104M18 100V18"/><path ${L} d="M24 90C42 86 50 74 62 64S86 40 102 28"/><circle ${L} cx="102" cy="28" r="5"/><path ${L} d="M40 100V88M60 100V72M80 100V54" opacity=".5"/>`,
+    // Proteção: escudo com check
+    `<path ${L} d="M60 14L96 28V58C96 82 80 98 60 106C40 98 24 82 24 58V28Z"/><path ${L} d="M44 60L56 72L78 48"/>`,
+    // Sucessão: árvore com três copas
+    `<path ${L} d="M60 106V58M60 76L38 56M60 68L84 48M42 106H78"/><circle ${L} cx="34" cy="48" r="11"/><circle ${L} cx="88" cy="40" r="13"/><circle ${L} cx="60" cy="34" r="15"/>`,
+    // Acompanhamento: ciclo contínuo com relógio
+    `<path ${L} d="M94 60A34 34 0 1 1 80 32"/><path ${L} d="M80 18L82 33L67 36"/><path ${L} d="M60 42V60L72 68"/>`
+  ];
+  const stops = $('tr-stops'), fill = $('tr-fill'), art = $('tr-art'), body = $('tr-body');
+  stops.innerHTML = etapas.map(([t], i) => `<li><button type="button" role="tab" class="tr-stop" data-i="${i}" aria-selected="${!i}"><span class="tr-dot">${i + 1}</span><span class="tr-lab">${t}</span></button></li>`).join('');
+  const btns = [...stops.querySelectorAll('.tr-stop')];
+  let cur = -1, timer = null, seen = false;
+  const show = i => {
+    i = (i + etapas.length) % etapas.length;
+    if (i === cur) return;
+    cur = i;
+    btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.classList.toggle('done', k < i); });
+    fill.style.width = `${(i / (etapas.length - 1)) * 100}%`;
+    $('tr-n').textContent = `Etapa ${i + 1} de ${etapas.length}`;
+    $('tr-t').textContent = etapas[i][0];
+    $('tr-d').textContent = etapas[i][1];
+    $('tr-next').textContent = i === etapas.length - 1 ? 'Recomeçar ↺' : 'Próxima etapa →';
+    $('tr-prev').disabled = i === 0;
+    art.innerHTML = arts[i];
+    body.classList.remove('in'); void body.offsetWidth; body.classList.add('in');
+    art.classList.remove('draw'); void art.getBoundingClientRect(); art.classList.add('draw');
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const go = i => { stop(); show(i); };
+  show(0);
+  stops.addEventListener('click', e => { const b = e.target.closest('.tr-stop'); if (b) go(+b.dataset.i); });
+  $('tr-next').addEventListener('click', () => go(cur + 1));
+  $('tr-prev').addEventListener('click', () => go(cur - 1));
+  stops.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { go(cur + 1); btns[cur].focus(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { go(cur - 1); btns[cur].focus(); e.preventDefault(); }
+  });
+  // deslizar o dedo no cartão troca de etapa
+  let x0 = null;
+  const panel = $('tr-panel');
+  panel.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  panel.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1));
+  });
+  // avança sozinha enquanto está na tela, até a pessoa interagir
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) {
+        if (!seen) { seen = true; show(0); art.classList.remove('draw'); void art.getBoundingClientRect(); art.classList.add('draw'); }
+        if (!timer && seen !== 'user') timer = setInterval(() => show(cur + 1), 5500);
+      } else stop();
+    }, { threshold: .45 }).observe($('trail'));
+  }
+  ['click', 'touchstart', 'keydown'].forEach(ev => $('trail').addEventListener(ev, () => { seen = 'user'; stop(); }, { passive: true }));
+}
+
 /* ===== Perfis: Hoje × Com o plano (toque alterna) ===== */
 document.querySelectorAll('.perfil').forEach(b => b.addEventListener('click', () => {
   const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on);
@@ -153,7 +216,11 @@ $('opts').addEventListener('click', e => {
 /* ===== Seu plano: oito frentes com ilustração ===== */
 {
   const sc = $('scenes'), tabs = $('ptabs'), bars = $('bars');
-  sc.innerHTML = areas.map(([,,svg],i) => `<svg class="scene${i?'':' on'}" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice">${svg}</svg>`).join('');
+  // Fotos reais (img/plano-*.jpg, tratadas no tom do site). Frentes sem foto usam a ilustração.
+  const fotos = { 'Banco':'banco', 'Corretora':'corretora', 'Seguros':'seguros', 'Empresa':'empresa', 'Imóveis':'imoveis', 'Exterior':'exterior', 'Previdência':'previdencia', 'Família':'familia' };
+  sc.innerHTML = areas.map(([t,,svg],i) => fotos[t]
+    ? `<img class="scene${i?'':' on'}" src="img/plano-${fotos[t]}.jpg" width="900" height="1125" alt="" ${i?'loading="lazy" ':''}decoding="async">`
+    : `<svg class="scene${i?'':' on'}" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice">${svg}</svg>`).join('');
   tabs.innerHTML = areas.map(([t],i) => `<button type="button" role="tab" class="ptab" aria-selected="${!i}" data-i="${i}"><small>0${i+1}</small>${t}</button>`).join('');
   bars.innerHTML = areas.map((_,i) => `<i class="${i?'':'on'}"></i>`).join('');
   let cur = 0, timer = null;
