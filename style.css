@@ -137,7 +137,7 @@ blockquote{margin:0 auto;font-family:'Cormorant Garamond',Georgia,serif;font-siz
 .f-back{transform:rotateY(180deg) translateZ(calc(var(--t) / 2));border-radius:5px 1px 1px 5px;overflow:hidden}
 .f-spine,.f-pages{width:var(--t);left:calc(50% - var(--t) / 2)}
 .f-spine{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
-.f-pages{transform:rotateY(90deg) translateZ(calc(var(--w) / 2) - 2px);background:repeating-linear-gradient(90deg,#f3efe6 0 2px,#ddd7ca 2px 3px);top:4px;bottom:4px}
+.f-pages{transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));background:linear-gradient(90deg,#0000002e,#0000 18%,#0000 82%,#0000002e),repeating-linear-gradient(90deg,#f6f2ea 0 1px,#e4ddd0 1px 2px,#efe9de 2px 3px);top:4px;bottom:4px;border-radius:1px}
 .bookctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .backdlg{border:0;padding:0;background:transparent;max-width:min(92vw,620px);width:100%;max-height:92vh;overflow:auto}
 .backdlg::backdrop{background:#05080ce6}
@@ -460,7 +460,6 @@ details.robust.more[open] ul{margin-top:16px}
 }
 .facts-more>summary{margin-top:8px}
 .facts-more[open] .facts{margin-top:18px}
-#metodo>.sub{margin-left:0;margin-right:0}
 .robust+.icta{margin-top:32px}
 
 /* ===== Teste + celular de acompanhamento ===== */
@@ -510,3 +509,189 @@ details.robust.more[open] ul{margin-top:16px}
 .logo small{white-space:nowrap}
 @media(min-width:1141px) and (max-width:1320px){.nav{grid-template-columns:auto 1fr auto}.nav nav .links{gap:16px}.nav nav a:not(.btn){font-size:14px}.logo small{font-size:11.5px}.logo{font-size:19px}}
 .nav .btn{white-space:nowrap}.logo span{white-space:nowrap}
+
+/* ===== Método Legado: trilha interativa ===== */
+.trail{margin-top:8px}
+.tr-track{position:relative;max-width:880px;margin:0 auto 22px}
+.tr-line{position:absolute;left:10%;right:10%;top:21px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.tr-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc2);border-radius:3px;transition:width .7s cubic-bezier(.4,.1,.2,1)}
+.tr-stops{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.tr-stop{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:grid;justify-items:center;gap:8px;width:100%}
+.tr-dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 19px 'Cormorant Garamond',Georgia,serif;background:var(--card);border:2px solid var(--line);color:var(--mute);transition:background .35s,border-color .35s,color .35s,transform .35s}
+.tr-stop.done .tr-dot{border-color:var(--acc2);color:var(--acc2)}
+.tr-stop[aria-selected=true] .tr-dot{background:var(--deep2);border-color:var(--deep2);color:#c5d3d8;transform:scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--deep2) 14%,transparent)}
+.tr-lab{font-size:13.5px;font-weight:500;color:var(--mute);transition:color .3s}
+.tr-stop[aria-selected=true] .tr-lab{color:var(--ink)}
+.tr-stop:focus-visible{outline:none}.tr-stop:focus-visible .tr-dot{outline:2px solid var(--acc2);outline-offset:3px}
+.tr-panel{max-width:880px;margin:0 auto;display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-areas:"art body" "art nav";column-gap:clamp(18px,3vw,36px);row-gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);min-height:236px;touch-action:pan-y}
+.tr-art{grid-area:art;aspect-ratio:1;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.tr-art svg{width:72%;fill:none;stroke:var(--acc2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tr-art svg.draw .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:trDraw 1.2s ease-out forwards}
+.tr-art svg.draw .ln:nth-child(2){animation-delay:.25s}.tr-art svg.draw .ln:nth-child(3){animation-delay:.5s}.tr-art svg.draw .ln:nth-child(n+4){animation-delay:.7s}
+@keyframes trDraw{to{stroke-dashoffset:0}}
+.tr-body{grid-area:body;align-self:end}
+.tr-body.in>*{animation:trIn .5s ease-out both}.tr-body.in>p:last-child{animation-delay:.08s}
+@keyframes trIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.tr-n{margin:0 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tr-body h3{font-size:clamp(24px,2.6vw,30px);margin:0 0 6px}
+.tr-body p:last-child{margin:0;color:var(--mute);font-size:16px;max-width:56ch}
+.tr-nav{grid-area:nav;display:flex;gap:10px;align-self:start}
+.tr-btn{font:600 14px Poppins,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.tr-btn.next{background:var(--deep2);border-color:var(--deep2);color:#edf2f6}
+.tr-btn:disabled{opacity:.35;cursor:default}
+.tr-btn:not(:disabled):hover{border-color:var(--acc2)}
+@media(prefers-reduced-motion:reduce){.tr-art svg.draw .ln{animation-duration:.01s}.tr-body.in>*{animation:none}.tr-fill{transition:none}}
+@media(max-width:600px){
+  .tr-dot{width:38px;height:38px;font-size:17px}
+  .tr-line{top:18px}
+  .tr-lab{display:none}
+  .tr-track{margin-bottom:16px}
+  .tr-panel{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"art n" "art t" "d d" "nav nav";row-gap:0;align-items:center;min-height:312px;align-content:start;padding:20px}
+  .tr-body{display:contents}
+  .tr-n{grid-area:n;align-self:end}
+  .tr-body h3{grid-area:t;align-self:start;font-size:24px;margin:0}
+  .tr-body p:last-child{grid-area:d;font-size:15px;margin-top:14px}
+  .tr-nav{margin-top:18px;justify-content:space-between}
+  .tr-btn.next{flex:1}
+}
+img.scene{object-fit:cover;object-position:50% 30%}
+@media(min-width:901px){details.facts-more>summary{display:inline-flex}}
+.sign{margin-bottom:8px}
+
+/* ===== Alinhamento único: todo conteúdo começa na mesma margem esquerda do contêiner (1240px) ===== */
+.band>.mid{margin:64px auto 18px}
+.band>.sub.tight,.band>.faq,.band>.pull{max-width:1240px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.band>.sub.tight{padding-right:max(0px,calc(100% - 760px))}
+.band>.faq{padding-right:max(0px,calc(100% - 880px))}
+.band>.pull{padding-right:max(0px,calc(100% - 900px))}
+.tr-track,.tr-panel{margin-left:0}
+.hero{padding-inline:max(5vw,16px,calc((100% - 1240px) / 2))}
+.band>.inote{max-width:1240px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-right:max(0px,calc(100% - 80ch))}
+
+/* =========================================================
+   TESTE: acento dourado (tom da capa do livro) + fotos com fade
+   Para reverter: apague este bloco inteiro.
+   ========================================================= */
+:root{--ouro:#c9a15c;--ouro-d:#8a6528}   /* #c9a15c em fundo escuro · #8a6528 em fundo claro (contraste AA) */
+
+/* --- Painel "Seu plano" em faixa escura, foto dissolvendo no fundo --- */
+.plan-band{background:var(--deep)}
+.plan-band .sub{color:#c9d6dd}
+.plan-band .stage{background:transparent;border-radius:0;overflow:visible}
+.plan-band .scenes{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 22%,#000 88%,#0000 100%),linear-gradient(180deg,#0000 0,#000 14%,#000 70%,#0000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000 0,#000 22%,#000 88%,#0000 100%),linear-gradient(180deg,#0000 0,#000 14%,#000 70%,#0000 100%);mask-composite:intersect}
+.plan-band .stage::after{background:linear-gradient(180deg,#0000 40%,#090e14cc 80%,#090e14 100%)}
+.plan-band .stage-txt{left:8%;right:4%}
+.plan-band .stage-top{left:8%;right:4%}
+.plan-band .stage-tag b{color:var(--ouro);font-style:italic;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px}
+.plan-band .bars i.on{background:var(--ouro)}
+.plan-band .ptabs{gap:0;padding-left:16px}
+.plan-band .ptab{background:transparent;border:0;border-bottom:1px solid #c5d3d826;border-radius:0;color:#dfe7eb;padding:0 14px;position:relative}
+.plan-band .ptab small{color:#8ea3b0}
+.plan-band .ptab::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--ouro);transform:scaleY(0);transition:transform .25s}
+.plan-band .ptab:hover{color:var(--ouro)}
+.plan-band .ptab[aria-selected=true]{background:#c5d3d80f;color:#fff}
+.plan-band .ptab[aria-selected=true]::before{transform:scaleY(1)}
+.plan-band .ptab[aria-selected=true] small{color:var(--ouro)}
+@media(max-width:900px){
+  .plan-band .ptabs{padding-left:0;gap:6px}
+  .plan-band .ptab{border:1px solid #c5d3d826;border-radius:10px}
+  .plan-band .ptab::before{left:12px;right:12px;top:auto;bottom:4px;width:auto;height:2px;transform:scaleX(0)}
+  .plan-band .ptab[aria-selected=true]::before{transform:scaleX(1)}
+  .plan-band .scenes{-webkit-mask-image:linear-gradient(180deg,#0000 0,#000 12%,#000 72%,#0000 100%);mask-image:linear-gradient(180deg,#0000 0,#000 12%,#000 72%,#0000 100%)}
+  .plan-band .stage-txt,.plan-band .stage-top{left:6px;right:6px}
+}
+.perfis-band .first-in-band{margin-top:0}
+
+/* --- Perfis: título e etiqueta em dourado no card ativo/sob o mouse --- */
+.perfil.on .pt,.perfil:focus-visible .pt{color:var(--ouro)}
+.perfil.on .pf small,.perfil:focus-visible .pf small{color:var(--ouro)}
+@media(hover:hover){.perfil:hover .pt,.perfil:hover .pf small{color:var(--ouro)}}
+
+/* --- Pequenos detalhes em dourado --- */
+.frente .num{transition:color .25s}
+@media(hover:hover){.frente:hover .num{color:var(--ouro-d)}}
+.nav nav a.active::after{background:var(--ouro)}
+@media(hover:hover){.nav nav a:not(.btn):hover{color:var(--ouro)}}
+.tr-stop[aria-selected=true] .tr-dot{box-shadow:0 0 0 3px var(--ouro)}
+.tr-fill{background:linear-gradient(90deg,var(--acc2),var(--ouro-d))}
+.plan-band{border-top:1px solid #c5d3d81f}
+
+/* --- Trilha genérica: número de etapas variável --- */
+.trail .tr-stops{grid-template-columns:repeat(var(--n,5),1fr)}
+.trail .tr-line{left:calc(50% / var(--n,5));right:calc(50% / var(--n,5))}
+
+/* --- Trilha em faixa escura (página Internacional) --- */
+.deep .tr-line{background:#c5d3d82e}
+.deep .tr-fill{background:linear-gradient(90deg,#c5d3d8,var(--ouro))}
+.deep .tr-dot{background:#0e1a25;border-color:#c5d3d84d;color:#a9bac3}
+.deep .tr-stop.done .tr-dot{border-color:var(--ouro);color:var(--ouro)}
+.deep .tr-stop[aria-selected=true] .tr-dot{background:#c5d3d8;border-color:#c5d3d8;color:#090e14;box-shadow:0 0 0 3px var(--ouro)}
+.deep .tr-lab{color:#a9bac3}.deep .tr-stop[aria-selected=true] .tr-lab{color:#fff}
+.deep .tr-panel{background:#ffffff08;border-color:#ffffff1f}
+.deep .tr-art{background:#c5d3d814}
+.deep .tr-art svg{stroke:var(--ouro)}
+.deep .tr-n{color:#a9bac3}
+.deep .tr-body h3{color:#fff}
+.deep .tr-body p:last-child{color:#c9d6dd}
+.deep .tr-btn{color:#edf2f6;border-color:#c5d3d84d}
+.deep .tr-btn.next{background:#c5d3d8;border-color:#c5d3d8;color:#090e14}
+.deep .tr-btn:not(:disabled):hover{border-color:var(--ouro)}
+
+/* --- Papéis do avião --- */
+.roles{display:grid;gap:14px}
+.ro-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ro-btn{font:inherit;color:#dfe7eb;background:#ffffff08;border:1px solid #ffffff1f;border-radius:14px;padding:14px 8px;display:grid;justify-items:center;gap:8px;cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.ro-btn .pi{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#c5d3d81f}
+.ro-btn .pi svg{width:22px;height:22px;fill:none;stroke:var(--steel);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.ro-lab{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.25}
+.ro-btn[aria-selected=true]{border-color:var(--ouro);background:#c9a15c14;color:#fff}
+.ro-btn[aria-selected=true] .pi svg{stroke:var(--ouro)}
+.ro-btn:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.ro-panel{padding:22px 24px;border-radius:16px;border:1px solid #ffffff1f;background:#ffffff08;min-height:132px}
+.ro-panel small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
+.ro-panel b{display:block;font:600 26px/1.15 'Cormorant Garamond',Georgia,serif;margin:4px 0 6px;color:#fff}
+.ro-panel p{margin:0;color:#c9d6dd;max-width:62ch}
+.ro-panel.in>*{animation:trIn .45s ease-out both}
+@media(max-width:700px){
+  .ro-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ro-btn{padding:12px 4px}
+  .ro-lab{font-size:10.5px}
+  .ro-panel{min-height:150px;padding:18px}
+  .ro-panel b{font-size:23px}
+}
+
+/* --- Dourado também na página Internacional --- */
+.intl .istats b{color:var(--ouro)}
+.routes div{transition:border-color .25s}
+@media(hover:hover){.routes div:hover{border-top-color:var(--ouro)}.tchips li:hover{border-color:var(--ouro)}}
+.robust li::before{border-color:var(--ouro)}
+.ibars .usd::before{background:var(--ouro)}
+
+/* --- Chamada do Internacional na home: botão simples e centralizado no celular --- */
+@media(max-width:700px){
+  .intl-teaser .icta{display:flex;justify-content:center}
+  .intl-teaser .icta .btn{background:transparent;color:#edf2f6;box-shadow:inset 0 0 0 1.5px var(--ouro);min-height:44px;font-size:15px;padding:0 22px;white-space:nowrap}
+}
+@media(hover:hover){.intl-teaser .icta .btn:hover{background:var(--ouro);color:#090e14}}
+
+/* --- Balão do WhatsApp recolhido no celular --- */
+.float.tucked .float-msg,.float.tucked .float-x{opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}
+@media(max-width:700px){
+  .intl .icta{display:flex;justify-content:center}
+  .intl .icta .btn{text-align:center;white-space:normal;line-height:1.3;padding:10px 22px}
+  .deep .tr-panel{min-height:280px}
+}
+
+/* --- Seu plano: foto mais larga, fade longo só do lado do texto --- */
+@media(min-width:901px){
+  .plan-band .split>div:first-child{position:relative;z-index:2}
+  .plan-band .scenes{left:-60%;width:auto;right:0;
+    -webkit-mask-image:linear-gradient(90deg,#0000 0,#0003 22%,#000 58%,#000 97%,#0000 100%),linear-gradient(180deg,#0000 0,#000 12%,#000 74%,#0000 100%);
+    mask-image:linear-gradient(90deg,#0000 0,#0003 22%,#000 58%,#000 97%,#0000 100%),linear-gradient(180deg,#0000 0,#000 12%,#000 74%,#0000 100%)}
+  .plan-band img.scene{object-position:62% 30%}
+}
+@media(max-width:600px){
+  .plan-band .scenes{top:-14%;height:auto;bottom:0;
+    -webkit-mask-image:linear-gradient(180deg,#0000 0,#0006 18%,#000 38%,#000 76%,#0000 100%);
+    mask-image:linear-gradient(180deg,#0000 0,#0006 18%,#000 38%,#000 76%,#0000 100%)}
+}
