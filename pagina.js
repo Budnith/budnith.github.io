@@ -20,4 +20,14 @@ $('float-x').addEventListener('click', () => {
   try { sessionStorage.setItem('floatMin','1'); } catch {}
 });
 try { if (sessionStorage.getItem('floatMin')) $('float').classList.add('min'); } catch {}
+
+/* ===== Balão do WhatsApp: aparece só depois que a pessoa passa da primeira tela ===== */
+{
+  const fl = document.getElementById('float');
+  if (fl && !fl.classList.contains('min')) {
+    fl.classList.add('early');
+    const chk = () => { if (scrollY > innerHeight * 0.8) { fl.classList.remove('early'); removeEventListener('scroll', chk); } };
+    addEventListener('scroll', chk, { passive: true }); chk();
+  }
+}
 }

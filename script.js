@@ -288,4 +288,14 @@ form.addEventListener('submit', async e => {
     status.innerHTML = `<span>Não foi possível enviar agora.</span>${botao(`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Thiago! Vim pelo seu site e quero agendar uma conversa.')}`, 'Clique aqui para falar comigo agora pelo WhatsApp')}`;
   } finally { btn.disabled = false; }
 });
+
+/* ===== Balão do WhatsApp: aparece só depois que a pessoa passa da primeira tela ===== */
+{
+  const fl = document.getElementById('float');
+  if (fl && !fl.classList.contains('min')) {
+    fl.classList.add('early');
+    const chk = () => { if (scrollY > innerHeight * 0.8) { fl.classList.remove('early'); removeEventListener('scroll', chk); } };
+    addEventListener('scroll', chk, { passive: true }); chk();
+  }
+}
 }
